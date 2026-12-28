@@ -7,10 +7,10 @@
 
 # uv binary only. Its version must match [tool.uv] required-version in pyproject.toml,
 # which CI also uses, or 'uv sync' below fails - so the two cannot drift apart.
-FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # --- Build stage: install dependencies and the package into a virtualenv ---
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS builder
 
 COPY --from=uv /uv /bin/uv
 
@@ -35,7 +35,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # --- Runtime stage: only Python and the virtualenv ---
 # Same digest as the builder: the virtualenv must run on the interpreter it was built with.
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 RUN useradd --create-home --uid 10001 app
 
